@@ -1,0 +1,98 @@
+/* DiagnoRx "Okyanus" canlı derin deniz paleti (mavi tonlar). Ayarlar > Palet > Okyanus ile açılır.
+   Yalnızca transform/opacity animasyonları, harici dosya yok, hareketi azalt ayarına uyar. */
+
+:root[data-palette="okyanus"],
+:root[data-palette="okyanus"][data-theme="light"],
+:root[data-palette="okyanus"][data-theme="dark"],
+:root[data-palette="okyanus"][data-theme="dark"][data-black="1"]{
+  --bg:#031225;--surface:rgba(6,22,46,.94);--ink:#e4f3ff;--muted:#9fbddb;--line:#1a4170;
+  --accent:#4cc9ff;--accent-ink:#031420;--accent-soft:#0c3050;
+  --warn:#f0a392;--warn-soft:#3a2420;--ok:#8fcaa8;--ok-soft:#1f3328;--amber:#e2c070;--amber-soft:#382f1a;
+  --shadow:0 0 0 1px rgba(76,201,255,.08),0 8px 24px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+
+/* ---- Deniz katmanı (app.js üretir) ---- */
+#sky.sea{background:linear-gradient(180deg,#0b4f8c 0%,#08396b 28%,#052552 62%,#020f26 100%)}
+#sky.sea .ray{top:-8vh;width:24vw;height:96vh;transform-origin:50% 0;will-change:transform,opacity;
+  background:linear-gradient(to bottom,rgba(150,222,255,.34),rgba(90,180,255,.12) 55%,transparent 88%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 60%,transparent)}
+#sky.sea .r1{left:4vw;animation:dx-ray 15s ease-in-out infinite alternate}
+#sky.sea .r2{left:30vw;animation:dx-ray 21s ease-in-out -6s infinite alternate}
+#sky.sea .r3{left:56vw;animation:dx-ray 18s ease-in-out -11s infinite alternate}
+#sky.sea .r4{left:80vw;animation:dx-ray 24s ease-in-out -3s infinite alternate}
+#sky.sea .gl{width:130vw;height:56vh;left:-15vw;border-radius:50%;will-change:transform;opacity:.9}
+#sky.sea .g1{top:-10vh;background:radial-gradient(ellipse at center,rgba(40,170,255,.38),transparent 66%);animation:dx-d1 26s ease-in-out infinite alternate}
+#sky.sea .g2{top:26vh;background:radial-gradient(ellipse at center,rgba(40,235,215,.22),transparent 66%);animation:dx-d2 32s ease-in-out infinite alternate}
+#sky.sea .g3{top:52vh;background:radial-gradient(ellipse at center,rgba(70,90,255,.30),transparent 66%);animation:dx-d3 38s ease-in-out infinite alternate}
+#sky.sea .bb{bottom:-30px;border-radius:50%;opacity:0;will-change:transform,opacity;
+  width:var(--s);height:var(--s);left:var(--x);
+  border:1px solid rgba(200,238,255,.55);
+  background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.55),rgba(255,255,255,.07) 58%);
+  animation:dx-bub var(--t) linear var(--d) infinite}
+#sky.sea .pk{width:var(--s);height:var(--s);border-radius:50%;left:var(--x);top:var(--y);opacity:.2;
+  background:#b9f1ff;box-shadow:0 0 6px 1px rgba(110,220,255,.75);
+  animation:dx-pk var(--t) ease-in-out var(--d) infinite}
+#sky.sea .jf{position:absolute;display:block;width:44px;height:70px;opacity:.6;will-change:transform}
+#sky.sea .j1{left:10%;top:42%;animation:dx-jf1 14s ease-in-out infinite alternate}
+#sky.sea .j2{left:80%;top:64%;width:34px;height:54px;opacity:.5;animation:dx-jf2 18s ease-in-out -7s infinite alternate}
+#sky.sea .jf .bell{transform-box:fill-box;transform-origin:50% 20%;animation:dx-bell 2.8s ease-in-out infinite}
+#sky.sea .jf .tn{transform-box:fill-box;transform-origin:50% 0;animation:dx-tn 2.8s ease-in-out infinite}
+#sky.sea .wv{position:absolute;left:0;bottom:0;width:200%;height:17vh;will-change:transform;opacity:.9}
+#sky.sea .wv svg{display:block;width:100%;height:100%}
+#sky.sea .w1{animation:dx-wave 16s linear infinite}
+#sky.sea .w2{height:13vh;opacity:.6;animation:dx-wave 26s linear reverse infinite}
+
+@keyframes dx-ray{from{transform:rotate(-9deg) scaleY(.9);opacity:.35}50%{opacity:.9}to{transform:rotate(11deg) scaleY(1.05);opacity:.5}}
+@keyframes dx-bub{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}8%{opacity:.9}50%{transform:translate3d(var(--w),-58vh,0) scale(1)}92%{opacity:.7}100%{transform:translate3d(calc(var(--w)*-1),-112vh,0) scale(1.1);opacity:0}}
+@keyframes dx-pk{0%,100%{opacity:.12;transform:translate3d(0,0,0) scale(.8)}50%{opacity:.95;transform:translate3d(8px,-14px,0) scale(1.3)}}
+@keyframes dx-jf1{from{transform:translate3d(0,0,0) rotate(-5deg)}to{transform:translate3d(26px,-70px,0) rotate(6deg)}}
+@keyframes dx-jf2{from{transform:translate3d(0,0,0) rotate(5deg)}to{transform:translate3d(-30px,-90px,0) rotate(-6deg)}}
+@keyframes dx-bell{0%,100%{transform:scale(1,1)}45%{transform:scale(1.07,.84)}}
+@keyframes dx-tn{0%,100%{transform:scaleY(1)}45%{transform:scaleY(1.16) skewX(3deg)}}
+@keyframes dx-wave{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+
+/* ---- Üst çubuk ---- */
+:root[data-palette="okyanus"] header.top{background:linear-gradient(180deg,rgba(2,14,34,.55),rgba(2,14,34,0));border-bottom-color:rgba(76,201,255,.22)}
+:root[data-palette="okyanus"] header.top h1{
+  background:linear-gradient(90deg,#8fe3ff,#6aa8ff,#7cf2ea,#8fe3ff);background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:var(--accent);-webkit-text-fill-color:transparent;
+  animation:dx-shine 9s linear infinite}
+@keyframes dx-shine{to{background-position:240% 0}}
+:root[data-palette="okyanus"] header.top::after{content:"";position:absolute;right:126px;top:8px;width:32px;height:50px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d5f5ff'/%3E%3Cstop offset='1' stop-color='%234cc9ff' stop-opacity='.55'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 26C4 11 11 3 20 3s16 8 16 23c0 3-4 4-8 3-3-1-5 2-8 2s-5-3-8-2c-4 1-8 0-8-3z' fill='url%28%23g%29'/%3E%3Cg stroke='%23a6e6ff' stroke-width='1.6' stroke-linecap='round' fill='none' opacity='.85'%3E%3Cpath d='M11 31c-2 8 2 12 0 20'/%3E%3Cpath d='M20 32c-2 9 3 13 0 24'/%3E%3Cpath d='M29 31c2 8-2 12 0 20'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 0 8px rgba(110,220,255,.65));
+  animation:dx-hjf 4.2s ease-in-out infinite alternate}
+@keyframes dx-hjf{from{transform:translateY(0) scale(1,1);opacity:.85}to{transform:translateY(5px) scale(1.05,.93);opacity:1}}
+:root[data-palette="okyanus"] .theme svg{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+:root[data-palette="okyanus"] #setBtn:hover svg,:root[data-palette="okyanus"] #setBtn:focus-visible svg{transform:rotate(75deg)}
+
+/* ---- Kartlar ve etkileşimler ---- */
+:root[data-palette="okyanus"] .sheet::before{height:5px;
+  background:linear-gradient(90deg,#4cc9ff,#3b82ff,#32e0c4,#4cc9ff);background-size:300% 100%;
+  box-shadow:0 0 14px rgba(76,201,255,.5);animation:dx-bar 8s linear infinite}
+@keyframes dx-bar{to{background-position:300% 0}}
+:root[data-palette="okyanus"] .item{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+:root[data-palette="okyanus"] .item:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(76,201,255,.42),0 8px 26px rgba(76,201,255,.15)}
+:root[data-palette="okyanus"] .chip:hover{box-shadow:0 0 14px rgba(76,201,255,.3)}
+:root[data-palette="okyanus"] .pill.ok{
+  background:linear-gradient(100deg,var(--accent-soft) 38%,rgba(76,201,255,.4) 50%,var(--accent-soft) 62%);background-size:260% 100%;
+  animation:dx-sheen 6s ease-in-out infinite}
+@keyframes dx-sheen{0%,60%{background-position:130% 0}100%{background-position:-30% 0}}
+
+/* ---- Açılış ekranı ---- */
+:root[data-palette="okyanus"] #splash{background:rgba(2,12,30,.92)}
+:root[data-palette="okyanus"] #splash img{box-shadow:0 0 0 3px rgba(76,201,255,.55),0 0 46px rgba(76,201,255,.5);
+  animation:pop .6s cubic-bezier(.2,.9,.3,1.2),dx-glow2 2.6s ease-in-out .6s infinite alternate}
+@keyframes dx-glow2{from{box-shadow:0 0 0 3px rgba(76,201,255,.4),0 0 24px rgba(76,201,255,.35)}to{box-shadow:0 0 0 3px rgba(80,140,255,.65),0 0 60px rgba(80,140,255,.5)}}
+:root[data-palette="okyanus"] .splash-name{background:linear-gradient(90deg,#8fe3ff,#6aa8ff,#8fe3ff);background-size:240% 100%;
+  -webkit-background-clip:text;background-clip:text;color:var(--accent);-webkit-text-fill-color:transparent;animation:dx-shine 5s linear infinite}
+
+/* ---- Güvenlik: hareket, yazdırma ---- */
+@media (prefers-reduced-motion:reduce){
+  :root[data-palette="okyanus"] *,:root[data-palette="okyanus"] *::before,:root[data-palette="okyanus"] *::after{animation:none!important;transition:none!important}
+  #sky.sea .bb{display:none}
+}
+@media print{
+  :root[data-palette="okyanus"]{--bg:#fff;--surface:#fff;--ink:#000;--muted:#333;--line:#999;--accent:#1a3a5c}
+  :root[data-palette="okyanus"] header.top::after{display:none}
+}

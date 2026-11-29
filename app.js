@@ -3,6 +3,12 @@
 /* ---------- Durum ---------- */
 const KATS = [...new Set(RX.map(r => r.kat))];
 let view = {name:"list"};
+let navDir = "tab";
+function dxRun(all){
+  app.classList.remove("dx-run", "dx-list"); void app.offsetWidth;
+  app.classList.add("dx-list"); if(all) app.classList.add("dx-run");
+  clearTimeout(dxRun._t); dxRun._t = setTimeout(() => app.classList.remove("dx-run", "dx-list"), 1000);
+}
 const ctx = new Set();
 let cat = "Tümü", query = "", cur = null;
 const $ = s => document.querySelector(s);
@@ -26,16 +32,50 @@ let AY = Object.assign({}, AY_DEF, loadAy());
 if(AY.mode === "oled"){ AY.mode = "dark"; AY.siyah = "1"; }
 function saveAy(){ try{ localStorage.setItem("dx-ayar", JSON.stringify(AY)); }catch(e){} }
 function skyBuild(){
+  const pal = AY.palet;
   let s = document.getElementById("sky");
-  if(AY.palet !== "aurora"){ if(s) s.remove(); return; }
-  if(s || !document.body) return;
-  s = document.createElement("div"); s.id = "sky"; s.setAttribute("aria-hidden", "true");
-  let h = '<i class="au au1"></i><i class="au au2"></i><i class="au au3"></i><i class="cur c1"></i><i class="cur c2"></i><i class="cur c3"></i>';
+  if(pal !== "aurora" && pal !== "okyanus" && pal !== "orman"){ if(s) s.remove(); return; }
+  if(s && s.dataset.p === pal) return;
+  if(s) s.remove();
+  if(!document.body) return;
+  s = document.createElement("div"); s.id = "sky"; s.dataset.p = pal; s.setAttribute("aria-hidden", "true");
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const n = window.innerWidth < 600 ? 46 : 84;
-  for(let i = 0; i < n; i++) h += `<i class="st" style="left:${(rnd()*100).toFixed(1)}%;top:${(rnd()*100).toFixed(1)}%;--s:${(rnd()*1.8+.8).toFixed(1)}px;--d:${(rnd()*6).toFixed(1)}s;--t:${(3+rnd()*5).toFixed(1)}s"></i>`;
-  for(let i = 0; i < 7; i++) h += `<i class="sp" style="left:${(8+rnd()*84).toFixed(1)}%;top:${(4+rnd()*70).toFixed(1)}%;--d:${(rnd()*8).toFixed(1)}s"></i>`;
-  s.innerHTML = h + '<i class="sh sh1"></i><i class="sh sh2"></i><i class="sh sh3"></i>';
+  const small = window.innerWidth < 600, f = (v, d = 1) => v.toFixed(d);
+  let h = "";
+  if(pal === "aurora"){
+    h = '<i class="au au1"></i><i class="au au2"></i><i class="au au3"></i><i class="cur c1"></i><i class="cur c2"></i><i class="cur c3"></i>';
+    const n = small ? 46 : 84;
+    for(let i = 0; i < n; i++) h += `<i class="st" style="left:${f(rnd()*100)}%;top:${f(rnd()*100)}%;--s:${f(rnd()*1.8+.8)}px;--d:${f(rnd()*6)}s;--t:${f(3+rnd()*5)}s"></i>`;
+    for(let i = 0; i < 7; i++) h += `<i class="sp" style="left:${f(8+rnd()*84)}%;top:${f(4+rnd()*70)}%;--d:${f(rnd()*8)}s"></i>`;
+    h += '<i class="sh sh1"></i><i class="sh sh2"></i><i class="sh sh3"></i>';
+  }else if(pal === "okyanus"){
+    s.className = "sea";
+    h = '<i class="ray r1"></i><i class="ray r2"></i><i class="ray r3"></i><i class="ray r4"></i><i class="gl g1"></i><i class="gl g2"></i><i class="gl g3"></i>';
+    const jf = '<svg class="jf JC" viewBox="0 0 40 64"><defs><linearGradient id="jg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5f5ff" stop-opacity=".95"/><stop offset="1" stop-color="#4cc9ff" stop-opacity=".35"/></linearGradient></defs><g class="bell"><path d="M4 26C4 11 11 3 20 3s16 8 16 23c0 3-4 4-8 3-3-1-5 2-8 2s-5-3-8-2c-4 1-8 0-8-3z" fill="url(#jg)"/></g><g class="tn" stroke="#a6e6ff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".8"><path d="M11 31c-2 8 2 12 0 20"/><path d="M20 32c-2 9 3 13 0 24"/><path d="M29 31c2 8-2 12 0 20"/></g></svg>';
+    const nk = small ? 30 : 48, nb = small ? 16 : 26;
+    for(let i = 0; i < nk; i++) h += `<i class="pk" style="--x:${f(rnd()*100)}%;--y:${f(rnd()*100)}%;--s:${f(rnd()*1.6+1.2)}px;--d:${f(rnd()*6)}s;--t:${f(4+rnd()*6)}s"></i>`;
+    for(let i = 0; i < nb; i++) h += `<i class="bb" style="--x:${f(rnd()*100)}%;--s:${f(rnd()*12+4)}px;--t:${f(10+rnd()*12)}s;--d:-${f(rnd()*20)}s;--w:${f(rnd()*40-20,0)}px"></i>`;
+    h += jf.replace("JC", "j1") + jf.replace("JC", "j2");
+    const wp = '<svg viewBox="0 0 2400 120" preserveAspectRatio="none"><path d="M0 60C200 20 400 100 600 60C800 20 1000 100 1200 60C1400 20 1600 100 1800 60C2000 20 2200 100 2400 60V120H0Z" fill="WF"/></svg>';
+    h += '<div class="wv w1">' + wp.replace("WF", "rgba(40,130,230,.28)") + '</div><div class="wv w2">' + wp.replace("WF", "rgba(20,80,170,.4)") + '</div>';
+  }else{
+    s.className = "forest";
+    h = '<i class="mn"></i><i class="md"></i><i class="ms m1"></i><i class="ms m2"></i><i class="ms m3"></i>';
+    const nf = small ? 18 : 30, nl = small ? 8 : 14, o = () => f(rnd()*120-60, 0) + "px";
+    for(let i = 0; i < nf; i++) h += `<i class="ff" style="--x:${f(rnd()*100)}%;--y:${f(30+rnd()*66)}%;--s:${f(rnd()*2+3)}px;--x1:${o()};--y1:${o()};--x2:${o()};--y2:${o()};--x3:${o()};--y3:${o()};--m:${f(16+rnd()*14)}s;--b:${f(3.5+rnd()*4)}s;--d:-${f(rnd()*24)}s"></i>`;
+    const lc = ["#8fbf4a", "#d9a441", "#c46a2a", "#6f9a3a", "#e0b84e"];
+    for(let i = 0; i < nl; i++) h += `<svg class="lf" viewBox="0 0 20 20" style="left:${f(rnd()*100)}%;--z:${f(11+rnd()*10,0)}px;--c:${lc[i % lc.length]};--w:${f(rnd()*70+20,0)}px;--t:${f(16+rnd()*14)}s;--d:-${f(rnd()*28)}s"><path d="M2 18C2 8 8 2 18 2c0 10-6 16-16 16z" fill="${lc[i % lc.length]}"/><path d="M3 17L15 5" stroke="rgba(0,0,0,.28)" stroke-width=".9" fill="none"/></svg>`;
+    const blades = (n, hmax, col) => {
+      let d = "";
+      for(let i = 0; i < n; i++){
+        const x = i * (1200 / n) + rnd() * 10, hh = 24 + rnd() * hmax, dx = rnd() * 30 - 15;
+        d += `M${f(x)} 120Q${f(x+dx*.4)} ${f(120-hh*.6)} ${f(x+dx)} ${f(120-hh)}Q${f(x+dx*.5+5)} ${f(120-hh*.5)} ${f(x+9)} 120Z`;
+      }
+      return `<svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="${d}" fill="${col}"/></svg>`;
+    };
+    h += '<div class="gr g1">' + blades(70, 70, "rgba(9,38,20,.92)") + '</div><div class="gr g2">' + blades(54, 52, "rgba(3,16,9,.97)") + '</div>';
+  }
+  s.innerHTML = h;
   document.body.prepend(s);
 }
 document.addEventListener("visibilitychange", () => document.documentElement.toggleAttribute("data-paused", document.hidden));
@@ -54,7 +94,7 @@ function applyAy(){
   set("data-motion", AY.hareket === "reduce", "reduce");
   set("data-splash", AY.acilis === "off", "off");
   const m = document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute("content", AY.palet === "aurora" ? "#060a1c" : dark ? "#1a232e" : "#3d5a80");
+  if(m) m.setAttribute("content", AY.palet === "aurora" ? "#060a1c" : AY.palet === "okyanus" ? "#041a33" : AY.palet === "orman" ? "#06130c" : dark ? "#1a232e" : "#3d5a80");
   skyBuild();
 }
 applyAy();
@@ -248,7 +288,7 @@ function formIcon(n){
 }
 
 /* ---------- Ayarlar sayfası ---------- */
-const PALETS = [["default","Gri-Mavi","#3d5a80"],["ocean","Okyanus","#1f6fa8"],["mint","Nane","#2f7d6b"],["forest","Orman","#3b7a3e"],["lavender","Lavanta","#6b5ca5"],["rose","Gül","#b0446a"],["sunset","Gün Batımı","#c0562a"],["graphite","Grafit","#4a5568"],["aurora","Aurora (canlı)","#6ff2d0"]];
+const PALETS = [["default","Gri-Mavi","#3d5a80"],["ocean","Okyanus","#1f6fa8"],["mint","Nane","#2f7d6b"],["forest","Orman","#3b7a3e"],["lavender","Lavanta","#6b5ca5"],["rose","Gül","#b0446a"],["sunset","Gün Batımı","#c0562a"],["graphite","Grafit","#4a5568"],["aurora","Aurora (canlı)","#6ff2d0"],["okyanus","Okyanus (canlı)","#4cc9ff"],["orman","Orman Gecesi (canlı)","#c5ee6a"]];
 function setOpts(key, list){
   return `<div class="pals">${list.map(([v, l, c]) => `<button type="button" class="pal" data-set="${key}:${v}" aria-pressed="${AY[key] === v}">${c ? `<span class="sw" style="background:${c}"></span>` : ""}${l}</button>`).join("")}</div>`;
 }
@@ -390,11 +430,13 @@ function go(t){
   if(fwd) vstack.push({view:{name:view.name}, y:window.scrollY, h:pushHist()});
   else vstack.length = 0;
   view = nv;
+  navDir = fwd ? "fwd" : "tab";
   route();
 }
 function goBack(){
   const prev = vstack.pop();
   view = prev ? prev.view : {name:"list"};
+  navDir = "back";
   route();
   if(prev) window.scrollTo(0, prev.y);
 }
@@ -408,6 +450,7 @@ function route(){
   $("#foot").innerHTML = view.name === "about" ? "" : mottoHTML();
   renderCtx();
   app.classList.remove("enter"); void app.offsetWidth; app.classList.add("enter");
+  app.dataset.dir = navDir; navDir = "tab"; dxRun(true);
   window.scrollTo(0, 0);
 }
 document.addEventListener("click", e => {
@@ -438,7 +481,9 @@ document.addEventListener("click", e => {
   const st = e.target.closest("[data-set]");
   if(st){
     const i = st.dataset.set.indexOf(":"), k = st.dataset.set.slice(0, i), v = st.dataset.set.slice(i + 1);
-    AY[k] = v; saveAy(); applyAy();
+    AY[k] = v; saveAy();
+    document.documentElement.classList.add("dx-tr"); clearTimeout(window._dxtr); window._dxtr = setTimeout(() => document.documentElement.classList.remove("dx-tr"), 450);
+    applyAy();
     document.querySelectorAll("[data-set]").forEach(b => { const j = b.dataset.set.indexOf(":"); if(b.dataset.set.slice(0, j) === k) b.setAttribute("aria-pressed", String(b.dataset.set.slice(j + 1) === v)); });
     return;
   }
@@ -451,7 +496,7 @@ document.addEventListener("click", e => {
   if(nav){ go(nav.dataset.go); return; }
   if(e.target.closest("#catBtn")){ toggleCat(); return; }
   const g = e.target.closest("[data-cat]");
-  if(g){ cat = g.dataset.cat; renderResults(); toggleCat(false); return; }
+  if(g){ cat = g.dataset.cat; renderResults(); toggleCat(false); dxRun(false); return; }
   if(!e.target.closest(".catsel")) toggleCat(false);
 });
 window.addEventListener("popstate", () => { if(vstack.length) goBack(); });
@@ -459,7 +504,7 @@ window.addEventListener("hashchange", openFromHash);
 document.addEventListener("keydown", e => { if(e.key === "Escape") toggleCat(false); });
 document.addEventListener("input", e => {
   if(e.target.dataset && e.target.dataset.note){ saveNote(e.target.dataset.note, e.target.value); return; }
-  if(e.target.id === "q"){ query = e.target.value; renderResults(); }
+  if(e.target.id === "q"){ query = e.target.value; app.classList.remove("dx-list"); renderResults(); }
 });
 
 route();
