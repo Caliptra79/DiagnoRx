@@ -11,91 +11,91 @@
 
 /* ---- Görünüm geçişleri (route) ---- */
 #app.enter{animation:none}
-#app.dx-run[data-dir="fwd"]{animation:dx-fade-fwd .26s var(--dx-out) both}
-#app.dx-run[data-dir="back"]{animation:dx-fade-back .24s var(--dx-out) both}
-#app.dx-run[data-dir="tab"]{animation:dx-fade-tab .28s var(--dx-out) both}
+#app.dx-run[data-dir="fwd"]{animation:dx-fade-fwd 0.36s var(--dx-out) both}
+#app.dx-run[data-dir="back"]{animation:dx-fade-back 0.34s var(--dx-out) both}
+#app.dx-run[data-dir="tab"]{animation:dx-fade-tab 0.39s var(--dx-out) both}
 
 /* Reçete açılırken: bölümler sırayla yaylanarak gelir */
-#app.dx-run[data-dir="fwd"] > *{animation:dx-in .4s var(--dx-out) both}
-#app.dx-run[data-dir="fwd"] > *:nth-child(1){animation-delay:0.04s}
-#app.dx-run[data-dir="fwd"] > *:nth-child(2){animation-delay:0.08s}
-#app.dx-run[data-dir="fwd"] > *:nth-child(3){animation-delay:0.12s}
-#app.dx-run[data-dir="fwd"] > *:nth-child(4){animation-delay:0.16s}
-#app.dx-run[data-dir="fwd"] > *:nth-child(5){animation-delay:0.20s}
-#app.dx-run[data-dir="fwd"] > *:nth-child(6){animation-delay:0.24s}
-#app.dx-run[data-dir="fwd"] > *:nth-child(7){animation-delay:0.28s}
-#app.dx-run[data-dir="fwd"] > *:nth-child(8){animation-delay:0.32s}
-#app.dx-run[data-dir="fwd"] .meds > li{animation:dx-in .38s var(--dx-out) both}
-#app.dx-run[data-dir="fwd"] .meds > li:nth-child(1){animation-delay:0.23s}
-#app.dx-run[data-dir="fwd"] .meds > li:nth-child(2){animation-delay:0.30s}
-#app.dx-run[data-dir="fwd"] .meds > li:nth-child(3){animation-delay:0.37s}
-#app.dx-run[data-dir="fwd"] .meds > li:nth-child(4){animation-delay:0.44s}
-#app.dx-run[data-dir="fwd"] .meds > li:nth-child(5){animation-delay:0.51s}
-#app.dx-run[data-dir="fwd"] .meds > li:nth-child(6){animation-delay:0.58s}
+#app.dx-run[data-dir="fwd"] > *{animation:dx-in 0.56s var(--dx-out) both}
+#app.dx-run[data-dir="fwd"] > *:nth-child(1){animation-delay:0.05s}
+#app.dx-run[data-dir="fwd"] > *:nth-child(2){animation-delay:0.1s}
+#app.dx-run[data-dir="fwd"] > *:nth-child(3){animation-delay:0.14s}
+#app.dx-run[data-dir="fwd"] > *:nth-child(4){animation-delay:0.19s}
+#app.dx-run[data-dir="fwd"] > *:nth-child(5){animation-delay:0.24s}
+#app.dx-run[data-dir="fwd"] > *:nth-child(6){animation-delay:0.29s}
+#app.dx-run[data-dir="fwd"] > *:nth-child(7){animation-delay:0.34s}
+#app.dx-run[data-dir="fwd"] > *:nth-child(8){animation-delay:0.38s}
+#app.dx-run[data-dir="fwd"] .meds > li{animation:dx-in 0.53s var(--dx-out) both}
+#app.dx-run[data-dir="fwd"] .meds > li:nth-child(1){animation-delay:0.28s}
+#app.dx-run[data-dir="fwd"] .meds > li:nth-child(2){animation-delay:0.36s}
+#app.dx-run[data-dir="fwd"] .meds > li:nth-child(3){animation-delay:0.44s}
+#app.dx-run[data-dir="fwd"] .meds > li:nth-child(4){animation-delay:0.53s}
+#app.dx-run[data-dir="fwd"] .meds > li:nth-child(5){animation-delay:0.61s}
+#app.dx-run[data-dir="fwd"] .meds > li:nth-child(6){animation-delay:0.7s}
 
 /* Liste kartları (açılış ve bölüm değişimi; yazarken oynamaz) */
-#app.dx-list .item{animation:dx-in .34s var(--dx-out) both}
-#app.dx-list .item:nth-child(1){animation-delay:0.025s}
-#app.dx-list .item:nth-child(2){animation-delay:0.050s}
-#app.dx-list .item:nth-child(3){animation-delay:0.075s}
-#app.dx-list .item:nth-child(4){animation-delay:0.100s}
-#app.dx-list .item:nth-child(5){animation-delay:0.125s}
-#app.dx-list .item:nth-child(6){animation-delay:0.150s}
-#app.dx-list .item:nth-child(7){animation-delay:0.175s}
-#app.dx-list .item:nth-child(8){animation-delay:0.200s}
-#app.dx-list .item:nth-child(9){animation-delay:0.225s}
-#app.dx-list .item:nth-child(10){animation-delay:0.250s}
-#app.dx-list .item:nth-child(n+11){animation-delay:.28s}
-.item{transition:transform .2s var(--dx-out),box-shadow .2s ease}
+#app.dx-list .item{animation:dx-in 0.48s var(--dx-out) both}
+#app.dx-list .item:nth-child(1){animation-delay:0.03s}
+#app.dx-list .item:nth-child(2){animation-delay:0.06s}
+#app.dx-list .item:nth-child(3){animation-delay:0.09s}
+#app.dx-list .item:nth-child(4){animation-delay:0.12s}
+#app.dx-list .item:nth-child(5){animation-delay:0.15s}
+#app.dx-list .item:nth-child(6){animation-delay:0.18s}
+#app.dx-list .item:nth-child(7){animation-delay:0.21s}
+#app.dx-list .item:nth-child(8){animation-delay:0.24s}
+#app.dx-list .item:nth-child(9){animation-delay:0.27s}
+#app.dx-list .item:nth-child(10){animation-delay:0.3s}
+#app.dx-list .item:nth-child(n+11){animation-delay:0.34s}
+.item{transition:transform 0.28s var(--dx-out),box-shadow 0.28s ease}
 .item:active{transform:scale(.982)}
 
 /* ---- Bölüm seçici ---- */
-.catpanel:not([hidden]){animation:dx-drop .22s var(--dx-out) both;transform-origin:top center}
-.catpanel:not([hidden]) .catopt{animation:dx-in .3s var(--dx-out) both}
+.catpanel:not([hidden]){animation:dx-drop 0.31s var(--dx-out) both;transform-origin:top center}
+.catpanel:not([hidden]) .catopt{animation:dx-in 0.42s var(--dx-out) both}
 .catpanel:not([hidden]) .catopt:nth-child(1){animation-delay:0.02s}
-.catpanel:not([hidden]) .catopt:nth-child(2){animation-delay:0.04s}
-.catpanel:not([hidden]) .catopt:nth-child(3){animation-delay:0.06s}
-.catpanel:not([hidden]) .catopt:nth-child(4){animation-delay:0.08s}
-.catpanel:not([hidden]) .catopt:nth-child(5){animation-delay:0.10s}
-.catpanel:not([hidden]) .catopt:nth-child(6){animation-delay:0.12s}
-.catpanel:not([hidden]) .catopt:nth-child(7){animation-delay:0.14s}
-.catpanel:not([hidden]) .catopt:nth-child(8){animation-delay:0.16s}
-.catpanel:not([hidden]) .catopt:nth-child(9){animation-delay:0.18s}
-.catpanel:not([hidden]) .catopt:nth-child(10){animation-delay:0.20s}
-.catpanel:not([hidden]) .catopt:nth-child(11){animation-delay:0.22s}
-.catbtn svg:last-child{transition:transform .28s var(--dx-out)}
+.catpanel:not([hidden]) .catopt:nth-child(2){animation-delay:0.05s}
+.catpanel:not([hidden]) .catopt:nth-child(3){animation-delay:0.07s}
+.catpanel:not([hidden]) .catopt:nth-child(4){animation-delay:0.1s}
+.catpanel:not([hidden]) .catopt:nth-child(5){animation-delay:0.12s}
+.catpanel:not([hidden]) .catopt:nth-child(6){animation-delay:0.14s}
+.catpanel:not([hidden]) .catopt:nth-child(7){animation-delay:0.17s}
+.catpanel:not([hidden]) .catopt:nth-child(8){animation-delay:0.19s}
+.catpanel:not([hidden]) .catopt:nth-child(9){animation-delay:0.22s}
+.catpanel:not([hidden]) .catopt:nth-child(10){animation-delay:0.24s}
+.catpanel:not([hidden]) .catopt:nth-child(11){animation-delay:0.26s}
+.catbtn svg:last-child{transition:transform 0.39s var(--dx-out)}
 .catbtn[aria-expanded="true"] svg:last-child{transform:rotate(180deg)}
 
 /* ---- Hasta durumu paneli, çipler, sekmeler, düğmeler ---- */
-.ctx[open] .inner{animation:dx-drop .3s var(--dx-out) both;transform-origin:top center}
-.chip{transition:background-color .2s,color .2s,border-color .2s,transform .18s var(--dx-spring)}
+.ctx[open] .inner{animation:dx-drop 0.42s var(--dx-out) both;transform-origin:top center}
+.chip{transition:background-color 0.28s,color 0.28s,border-color 0.28s,transform 0.25s var(--dx-spring)}
 .chip:active{transform:scale(.92)}
-.chip[aria-pressed="true"]{animation:dx-pop .32s var(--dx-spring)}
-.seg button{transition:background-color .22s var(--dx-out),color .22s,transform .16s var(--dx-spring)}
+.chip[aria-pressed="true"]{animation:dx-pop 0.45s var(--dx-spring)}
+.seg button{transition:background-color 0.31s var(--dx-out),color 0.31s,transform 0.22s var(--dx-spring)}
 .seg button:active{transform:scale(.95)}
-.back{transition:transform .2s var(--dx-out)}
+.back{transition:transform 0.28s var(--dx-out)}
 .back:hover{transform:translateX(-3px)}
 .back:active{transform:translateX(-5px) scale(.97)}
-.pal{transition:background-color .2s,border-color .2s,color .2s,transform .16s var(--dx-spring)}
+.pal{transition:background-color 0.28s,border-color 0.28s,color 0.28s,transform 0.22s var(--dx-spring)}
 .pal:active{transform:scale(.94)}
-.pal[aria-pressed="true"]{animation:dx-pop .32s var(--dx-spring)}
-.morebtn{transition:transform .16s var(--dx-spring)}
+.pal[aria-pressed="true"]{animation:dx-pop 0.45s var(--dx-spring)}
+.morebtn{transition:transform 0.22s var(--dx-spring)}
 .morebtn:active{transform:scale(.92)}
-.morep:not([hidden]) .pill{animation:dx-pop .32s var(--dx-spring) both}
-.morep:not([hidden]) .pill:nth-child(1){animation-delay:0.04s}
-.morep:not([hidden]) .pill:nth-child(2){animation-delay:0.08s}
-.morep:not([hidden]) .pill:nth-child(3){animation-delay:0.12s}
-.morep:not([hidden]) .pill:nth-child(4){animation-delay:0.16s}
-.morep:not([hidden]) .pill:nth-child(5){animation-delay:0.20s}
-.morep:not([hidden]) .pill:nth-child(6){animation-delay:0.24s}
-.morep:not([hidden]) .pill:nth-child(7){animation-delay:0.28s}
+.morep:not([hidden]) .pill{animation:dx-pop 0.45s var(--dx-spring) both}
+.morep:not([hidden]) .pill:nth-child(1){animation-delay:0.05s}
+.morep:not([hidden]) .pill:nth-child(2){animation-delay:0.1s}
+.morep:not([hidden]) .pill:nth-child(3){animation-delay:0.14s}
+.morep:not([hidden]) .pill:nth-child(4){animation-delay:0.19s}
+.morep:not([hidden]) .pill:nth-child(5){animation-delay:0.24s}
+.morep:not([hidden]) .pill:nth-child(6){animation-delay:0.29s}
+.morep:not([hidden]) .pill:nth-child(7){animation-delay:0.34s}
 
 /* Bildirim: aşağıdan yaylanarak gelir */
-.toast{transform:translateX(-50%) translateY(16px) scale(.92);transition:opacity .22s ease,transform .38s var(--dx-spring)}
+.toast{transform:translateX(-50%) translateY(16px) scale(.92);transition:opacity 0.31s ease,transform 0.53s var(--dx-spring)}
 .toast.on{transform:translateX(-50%) translateY(0) scale(1)}
 
 /* Tema/palet değişince renkler yumuşak geçer */
-.dx-tr,.dx-tr *,.dx-tr *::before,.dx-tr *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,box-shadow .35s ease!important}
+.dx-tr,.dx-tr *,.dx-tr *::before,.dx-tr *::after{transition:background-color 0.49s ease,color 0.49s ease,border-color 0.49s ease,box-shadow 0.49s ease!important}
 
 @media (prefers-reduced-motion:reduce){
   #app,#app *,.catpanel,.catpanel *,.ctx .inner,.chip,.seg button,.back,.pal,.morebtn,.morep *,.toast,.item,.dx-tr *{animation:none!important;transition:none!important}

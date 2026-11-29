@@ -7,7 +7,7 @@ let navDir = "tab";
 function dxRun(all){
   app.classList.remove("dx-run", "dx-list"); void app.offsetWidth;
   app.classList.add("dx-list"); if(all) app.classList.add("dx-run");
-  clearTimeout(dxRun._t); dxRun._t = setTimeout(() => app.classList.remove("dx-run", "dx-list"), 1000);
+  clearTimeout(dxRun._t); dxRun._t = setTimeout(() => app.classList.remove("dx-run", "dx-list"), 1900);
 }
 const ctx = new Set();
 let cat = "Tümü", query = "", cur = null;
@@ -482,7 +482,7 @@ document.addEventListener("click", e => {
   if(st){
     const i = st.dataset.set.indexOf(":"), k = st.dataset.set.slice(0, i), v = st.dataset.set.slice(i + 1);
     AY[k] = v; saveAy();
-    document.documentElement.classList.add("dx-tr"); clearTimeout(window._dxtr); window._dxtr = setTimeout(() => document.documentElement.classList.remove("dx-tr"), 450);
+    document.documentElement.classList.add("dx-tr"); clearTimeout(window._dxtr); window._dxtr = setTimeout(() => document.documentElement.classList.remove("dx-tr"), 700);
     applyAy();
     document.querySelectorAll("[data-set]").forEach(b => { const j = b.dataset.set.indexOf(":"); if(b.dataset.set.slice(0, j) === k) b.setAttribute("aria-pressed", String(b.dataset.set.slice(j + 1) === v)); });
     return;
